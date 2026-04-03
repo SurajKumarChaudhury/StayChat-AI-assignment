@@ -17,6 +17,17 @@ const fileRecordSchema = new mongoose.Schema(
       required: true,
       trim: true
     },
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+      index: true
+    },
+    folderId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Folder",
+      default: null
+    },
     storageName: {
       type: String,
       required: true

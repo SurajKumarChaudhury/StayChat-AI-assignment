@@ -2,7 +2,9 @@ import cors from "cors";
 import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
+import authRoutes from "./routes/authRoutes.js";
 import fileRoutes from "./routes/fileRoutes.js";
+import folderRoutes from "./routes/folderRoutes.js";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -39,6 +41,8 @@ app.get("/", (_request, response) => {
   response.json({
     name: "File Vault API",
     endpoints: {
+      auth: "POST /auth/signup, POST /auth/login, GET /auth/me",
+      folders: "GET /folders, POST /folders",
       upload: "POST /files",
       list: "GET /files",
       delete: "DELETE /files/:id"
@@ -46,6 +50,8 @@ app.get("/", (_request, response) => {
   });
 });
 
+app.use("/auth", authRoutes);
+app.use("/folders", folderRoutes);
 app.use("/files", fileRoutes);
 
 app.use((error, _request, response, _next) => {
